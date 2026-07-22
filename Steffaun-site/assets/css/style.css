@@ -141,6 +141,15 @@ header{
   box-shadow: 0 12px 28px rgba(0,0,0,.35);
 }
 .btn:hover{ background: rgba(255,255,255,.06); }
+.btn:disabled, button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+.btn:focus-visible, a:focus-visible, .miniBtn:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
 .btn.primary{
   border-color: rgba(57,255,20,.25);
   background: linear-gradient(135deg, rgba(57,255,20,.18), rgba(0,229,255,.14), rgba(255,43,214,.12));
