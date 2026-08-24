@@ -16,7 +16,6 @@
     "admin","welcome","letmein","monkey","dragon","football"
   ]);
 
-  function clamp(n, a, b){ return Math.max(a, Math.min(b, n)); }
 
   // rough estimate: based on character pool size and length
   function estimateEntropy(pw){
