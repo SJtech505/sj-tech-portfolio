@@ -72,7 +72,7 @@ document.getElementById("weatherBtn").addEventListener("click", async () => {
       Time: ${w.time}
     `;
   } catch (err) {
-    console.log(err);
+    console.error(err);
     resultBox.textContent = "Weather unavailable. Try again in a moment.";
   }
 });
