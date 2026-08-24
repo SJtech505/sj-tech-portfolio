@@ -1,7 +1,23 @@
 // COUNTRY API
+const countryCache = new Map();
+
 document.getElementById("countryBtn").addEventListener("click", async () => {
   const country = document.getElementById("countryInput").value;
   const resultBox = document.getElementById("countryResult");
+
+  const cacheKey = country.toLowerCase().trim();
+  if (countryCache.has(cacheKey)) {
+    const c = countryCache.get(cacheKey);
+    resultBox.innerHTML = `
+  <img src="${c.flags.png}" style="width:40px;border-radius:6px"><br>
+  <strong>${c.name.common}</strong><br>
+  Capital: ${c.capital?.[0]}<br>
+  Population: ${c.population.toLocaleString()}<br>
+  Region: ${c.region}
+`;
+    return;
+  }
+
   resultBox.innerHTML = `<div class="loader"></div>`;
 
 
@@ -9,6 +25,8 @@ document.getElementById("countryBtn").addEventListener("click", async () => {
     const res = await fetch(`https://restcountries.com/v3.1/name/${country}`);
     const data = await res.json();
     const c = data[0];
+
+    countryCache.set(cacheKey, c);
 
     resultBox.innerHTML = `
   <img src="${c.flags.png}" style="width:40px;border-radius:6px"><br>
