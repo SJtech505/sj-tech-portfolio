@@ -41,14 +41,17 @@
 
   const allCategories = ["Mechanic","Tow Truck","Plumber","Electrician","Nail Tech","Hairdresser"];
 
+  let cachedFavs = null;
   function loadFavs(){
-    try{ return new Set(JSON.parse(localStorage.getItem(FAV_KEY) || "[]")); }
-    catch{ return new Set(); }
+    if (cachedFavs) return cachedFavs;
+    try{ cachedFavs = new Set(JSON.parse(localStorage.getItem(FAV_KEY) || "[]")); }
+    catch{ cachedFavs = new Set(); }
+    return cachedFavs;
   }
   function saveFavs(set){
+    cachedFavs = set;
     localStorage.setItem(FAV_KEY, JSON.stringify(Array.from(set)));
   }
-
   function saveState(){
     const state = {
       q: qEl.value || "",
