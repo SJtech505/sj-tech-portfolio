@@ -41,6 +41,15 @@
 
   const allCategories = ["Mechanic","Tow Truck","Plumber","Electrician","Nail Tech","Hairdresser"];
 
+  function norm(s){ return (s || "").toLowerCase().trim(); }
+
+  // Pre-compute normalized strings for performance
+  providers.forEach(p => {
+    p._normName = norm(p.name);
+    p._normCategory = norm(p.category);
+    p._normParish = norm(p.parish);
+  });
+
   function loadFavs(){
     try{ return new Set(JSON.parse(localStorage.getItem(FAV_KEY) || "[]")); }
     catch{ return new Set(); }
@@ -79,8 +88,6 @@
     });
   }
 
-  function norm(s){ return (s || "").toLowerCase().trim(); }
-
   function currentSubtitle(){
     const p = parishEl.value === "all" ? "All parishes" : parishEl.value;
     const c = categoryEl.value === "all" ? "All categories" : categoryEl.value;
@@ -102,9 +109,9 @@
     if (parish !== "all") list = list.filter(x => x.parish === parish);
     if (category !== "all") list = list.filter(x => x.category === category);
     if (q) list = list.filter(x =>
-      norm(x.name).includes(q) ||
-      norm(x.category).includes(q) ||
-      norm(x.parish).includes(q)
+      x._normName.includes(q) ||
+      x._normCategory.includes(q) ||
+      x._normParish.includes(q)
     );
     if (onlyFavEl.checked) list = list.filter(x => favs.has(x.id));
 
