@@ -119,6 +119,8 @@
     resultsEl.innerHTML = "";
     emptyStateEl.style.display = list.length ? "none" : "block";
 
+    const fragment = document.createDocumentFragment();
+
     for (const x of list){
       const isFav = favs.has(x.id);
       const card = document.createElement("div");
@@ -148,8 +150,10 @@
         </div>
       `;
 
-      resultsEl.appendChild(card);
+      fragment.appendChild(card);
     }
+
+    resultsEl.appendChild(fragment);
 
     saveState();
   }
