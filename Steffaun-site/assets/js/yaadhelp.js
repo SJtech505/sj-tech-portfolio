@@ -97,16 +97,12 @@
     const parish = parishEl.value;
     const category = categoryEl.value;
 
-    let list = providers.slice();
-
-    if (parish !== "all") list = list.filter(x => x.parish === parish);
-    if (category !== "all") list = list.filter(x => x.category === category);
-    if (q) list = list.filter(x =>
-      norm(x.name).includes(q) ||
-      norm(x.category).includes(q) ||
-      norm(x.parish).includes(q)
-    );
-    if (onlyFavEl.checked) list = list.filter(x => favs.has(x.id));
+    let list = providers.filter(x => {
+      return (parish === "all" || x.parish === parish) &&
+             (category === "all" || x.category === category) &&
+             (!q || norm(x.name).includes(q) || norm(x.category).includes(q) || norm(x.parish).includes(q)) &&
+             (!onlyFavEl.checked || favs.has(x.id));
+    });
 
     list.sort((a,b) => {
       const A = a.name.localeCompare(b.name);
