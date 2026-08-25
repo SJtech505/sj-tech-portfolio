@@ -48,6 +48,13 @@
     return Math.min(100, score);
   }
 
+  async function hashPassword(pw) {
+    const msgUint8 = new TextEncoder().encode(pw);
+    const hashBuffer = await crypto.subtle.digest('SHA-256', msgUint8);
+    const hashArray = Array.from(new Uint8Array(hashBuffer));
+    return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+  }
+
   function requireAuth(){
     const s = getSession();
     if (!s || !s.email){
@@ -72,7 +79,7 @@
         score >= 35 ? "Okay" : "Weak";
     });
 
-    form.addEventListener("submit", (e) => {
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
       msg.className = "notice bad";
       msg.textContent = "";
@@ -91,7 +98,8 @@
         return;
       }
 
-      users.push({ name, email, pass });
+      const hashedPass = await hashPassword(pass);
+      users.push({ name, email, pass: hashedPass });
       saveUsers(users);
 
       msg.className = "notice good";
@@ -106,7 +114,7 @@
     const form = $("loginForm");
     const msg = $("loginMsg");
 
-    form.addEventListener("submit", (e) => {
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
       msg.className = "notice bad";
       msg.textContent = "";
@@ -119,7 +127,8 @@
       if (!pass){ msg.textContent = "Enter your password."; return; }
 
       const users = getUsers();
-      const user = users.find(u => u.email === email && u.pass === pass);
+      const hashedInputPass = await hashPassword(pass);
+      const user = users.find(u => u.email === email && u.pass === hashedInputPass);
 
       if (!user){
         msg.textContent = "Incorrect email or password.";
