@@ -124,29 +124,77 @@
       const card = document.createElement("div");
       card.className = "resultCard";
 
-      card.innerHTML = `
-        <div class="resultTop">
-          <div>
-            <h4 class="resultName">${x.name}</h4>
-            <p class="resultMeta">${x.category} • ${x.parish}${x.verified ? " • Verified" : ""}</p>
-          </div>
-          <button class="miniBtn star ${isFav ? "on" : ""}" data-fav="${x.id}" title="Toggle favorite" aria-label="Toggle favorite">
-            ${isFav ? "★" : "☆"}
-          </button>
-        </div>
+      const topDiv = document.createElement("div");
+      topDiv.className = "resultTop";
 
-        <div class="krow">
-          <span class="tagChip c">${x.category}</span>
-          <span class="tagChip u">${x.parish}</span>
-          <span class="tagChip ${x.verified ? "g" : "p"}">${x.verified ? "Verified" : "Unverified"}</span>
-        </div>
+      const topInfoDiv = document.createElement("div");
 
-        <div class="krow" style="margin-top:6px;">
-          <button class="miniBtn" data-call="${x.phone}">Call</button>
-          <button class="miniBtn" data-copy="${x.phone}">Copy #</button>
-          <button class="miniBtn" data-details="${x.id}">Details</button>
-        </div>
-      `;
+      const h4 = document.createElement("h4");
+      h4.className = "resultName";
+      h4.textContent = x.name;
+
+      const p = document.createElement("p");
+      p.className = "resultMeta";
+      p.textContent = `${x.category} • ${x.parish}${x.verified ? " • Verified" : ""}`;
+
+      topInfoDiv.appendChild(h4);
+      topInfoDiv.appendChild(p);
+
+      const favBtn = document.createElement("button");
+      favBtn.className = `miniBtn star ${isFav ? "on" : ""}`;
+      favBtn.setAttribute("data-fav", x.id);
+      favBtn.setAttribute("title", "Toggle favorite");
+      favBtn.setAttribute("aria-label", "Toggle favorite");
+      favBtn.textContent = isFav ? "★" : "☆";
+
+      topDiv.appendChild(topInfoDiv);
+      topDiv.appendChild(favBtn);
+
+      const tagsDiv = document.createElement("div");
+      tagsDiv.className = "krow";
+
+      const catSpan = document.createElement("span");
+      catSpan.className = "tagChip c";
+      catSpan.textContent = x.category;
+
+      const parishSpan = document.createElement("span");
+      parishSpan.className = "tagChip u";
+      parishSpan.textContent = x.parish;
+
+      const verSpan = document.createElement("span");
+      verSpan.className = `tagChip ${x.verified ? "g" : "p"}`;
+      verSpan.textContent = x.verified ? "Verified" : "Unverified";
+
+      tagsDiv.appendChild(catSpan);
+      tagsDiv.appendChild(parishSpan);
+      tagsDiv.appendChild(verSpan);
+
+      const btnsDiv = document.createElement("div");
+      btnsDiv.className = "krow";
+      btnsDiv.style.marginTop = "6px";
+
+      const callBtn = document.createElement("button");
+      callBtn.className = "miniBtn";
+      callBtn.setAttribute("data-call", x.phone);
+      callBtn.textContent = "Call";
+
+      const copyBtn = document.createElement("button");
+      copyBtn.className = "miniBtn";
+      copyBtn.setAttribute("data-copy", x.phone);
+      copyBtn.textContent = "Copy #";
+
+      const detailsBtn = document.createElement("button");
+      detailsBtn.className = "miniBtn";
+      detailsBtn.setAttribute("data-details", x.id);
+      detailsBtn.textContent = "Details";
+
+      btnsDiv.appendChild(callBtn);
+      btnsDiv.appendChild(copyBtn);
+      btnsDiv.appendChild(detailsBtn);
+
+      card.appendChild(topDiv);
+      card.appendChild(tagsDiv);
+      card.appendChild(btnsDiv);
 
       resultsEl.appendChild(card);
     }
