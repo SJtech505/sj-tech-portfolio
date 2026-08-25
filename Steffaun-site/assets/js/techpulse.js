@@ -10,13 +10,27 @@ document.getElementById("countryBtn").addEventListener("click", async () => {
     const data = await res.json();
     const c = data[0];
 
-    resultBox.innerHTML = `
-  <img src="${c.flags.png}" style="width:40px;border-radius:6px"><br>
-  <strong>${c.name.common}</strong><br>
-  Capital: ${c.capital?.[0]}<br>
-  Population: ${c.population.toLocaleString()}<br>
-  Region: ${c.region}
-`;
+    resultBox.innerHTML = "";
+
+    const imgEl = document.createElement("img");
+    imgEl.src = c.flags.png;
+    imgEl.style.width = "40px";
+    imgEl.style.borderRadius = "6px";
+    resultBox.appendChild(imgEl);
+    resultBox.appendChild(document.createElement("br"));
+
+    const strongEl = document.createElement("strong");
+    strongEl.textContent = c.name.common;
+    resultBox.appendChild(strongEl);
+    resultBox.appendChild(document.createElement("br"));
+
+    resultBox.appendChild(document.createTextNode(`Capital: ${c.capital?.[0]}`));
+    resultBox.appendChild(document.createElement("br"));
+
+    resultBox.appendChild(document.createTextNode(`Population: ${c.population.toLocaleString()}`));
+    resultBox.appendChild(document.createElement("br"));
+
+    resultBox.appendChild(document.createTextNode(`Region: ${c.region}`));
 
   } catch {
     resultBox.textContent = "Country not found.";
@@ -65,12 +79,20 @@ document.getElementById("weatherBtn").addEventListener("click", async () => {
       return;
     }
 
-    resultBox.innerHTML = `
-      <strong>${place.name}${place.country ? ", " + place.country : ""}</strong><br>
-      Temp: ${w.temperature}°C<br>
-      Wind: ${w.windspeed} km/h<br>
-      Time: ${w.time}
-    `;
+    resultBox.innerHTML = "";
+
+    const strongEl = document.createElement("strong");
+    strongEl.textContent = `${place.name}${place.country ? ", " + place.country : ""}`;
+    resultBox.appendChild(strongEl);
+    resultBox.appendChild(document.createElement("br"));
+
+    resultBox.appendChild(document.createTextNode(`Temp: ${w.temperature}°C`));
+    resultBox.appendChild(document.createElement("br"));
+
+    resultBox.appendChild(document.createTextNode(`Wind: ${w.windspeed} km/h`));
+    resultBox.appendChild(document.createElement("br"));
+
+    resultBox.appendChild(document.createTextNode(`Time: ${w.time}`));
   } catch (err) {
     console.log(err);
     resultBox.textContent = "Weather unavailable. Try again in a moment.";
