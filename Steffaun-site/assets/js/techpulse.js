@@ -10,13 +10,20 @@ document.getElementById("countryBtn").addEventListener("click", async () => {
     const data = await res.json();
     const c = data[0];
 
-    resultBox.innerHTML = `
-  <img src="${c.flags.png}" style="width:40px;border-radius:6px"><br>
-  <strong>${c.name.common}</strong><br>
-  Capital: ${c.capital?.[0]}<br>
-  Population: ${c.population.toLocaleString()}<br>
-  Region: ${c.region}
-`;
+    resultBox.textContent = "";
+    const img = document.createElement("img");
+    img.src = c.flags.png;
+    img.style.width = "40px";
+    img.style.borderRadius = "6px";
+    const strong = document.createElement("strong");
+    strong.textContent = c.name.common;
+    resultBox.append(
+      img, document.createElement("br"),
+      strong, document.createElement("br"),
+      `Capital: ${c.capital?.[0]}`, document.createElement("br"),
+      `Population: ${c.population.toLocaleString()}`, document.createElement("br"),
+      `Region: ${c.region}`
+    );
 
   } catch {
     resultBox.textContent = "Country not found.";
@@ -65,12 +72,15 @@ document.getElementById("weatherBtn").addEventListener("click", async () => {
       return;
     }
 
-    resultBox.innerHTML = `
-      <strong>${place.name}${place.country ? ", " + place.country : ""}</strong><br>
-      Temp: ${w.temperature}°C<br>
-      Wind: ${w.windspeed} km/h<br>
-      Time: ${w.time}
-    `;
+    resultBox.textContent = "";
+    const strong = document.createElement("strong");
+    strong.textContent = `${place.name}${place.country ? ", " + place.country : ""}`;
+    resultBox.append(
+      strong, document.createElement("br"),
+      `Temp: ${w.temperature}°C`, document.createElement("br"),
+      `Wind: ${w.windspeed} km/h`, document.createElement("br"),
+      `Time: ${w.time}`
+    );
   } catch (err) {
     console.log(err);
     resultBox.textContent = "Weather unavailable. Try again in a moment.";
